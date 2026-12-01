@@ -195,6 +195,8 @@ Each task: `id`, `name`, `description`, `time`, `user`, `helpdeskId`, `dependenc
 | `5` | `{ "number": "1", "group": [helpdeskId] }` N approvals from a group |
 | `6` | `{ "userVariable": "<variableId>.<stepId>.<fieldId>" }` approver chosen in a prior step |
 
+The UI exposes nine approval rules, including percentage, first-response, manager and process-variable variants. This schema only maps the fixed-user, group-count and user-variable shapes above; confirm any other rule against its exported `.sdw` before editing.
+
 * `expiration`: `enabled`, `working_hours`, `time` (`value`, `unit`), `action`.
 * `variable` stores the approval result.
 * The three `next_*` keys hold target node ids and must match `chart.targetConnections`.
@@ -260,7 +262,9 @@ Types `10` and `14` are inferred from naming and usage; confirm in the target in
 
 ## Formula Functions (`303`, `action.type: 10`)
 
-Observed in `params.expression`: `CONCAT(...)`, `IF(cond, a, b)`, `IsEmpty(x)`, `DATE_SUBTRACT(date, n, "days")`, arithmetic (`{{var}}+1`), comparison (`==`, `>=`), logic (`||`). Variables use `{{variableId}}`. Result goes to `params.resultVariable`; `params.overwriteVariable` controls overwriting.
+Expressions are stored in `params.expression` using `{{variableId}}` interpolation, arithmetic, comparison (`==`, `>=`), and logic (`&&`, `||`). Result goes to `params.resultVariable`; `params.overwriteVariable` controls overwriting.
+
+For the full catalog of supported formula functions (Math, Text/Regex, Dates, Lists, and Logic), consult [`formula-functions.md`](formula-functions.md).
 
 ---
 
