@@ -28,27 +28,25 @@ agent-config/
 
 ## Instalación
 
+Clona donde quieras: los scripts usan su propia ubicación y `$HOME`/`%USERPROFILE%`, no una ruta fija.
+
 ```powershell
-git clone https://github.com/ignaciorevainera/opencode-antigravity-config.git ~/agent-config
-cd ~/agent-config
-. .\sync.ps1 -PersistEnv -InstallDeps   # en Linux/macOS/WSL: ./sync.sh (soporta --dry-run)
-# Si usas los plugins de Antigravity con dependencias Node:
-# npm --prefix ~/.gemini/config/plugins/security/mcp-server install
-# npm --prefix ~/.gemini/config/plugins/vercel-plugin install
+git clone https://github.com/ignaciorevainera/opencode-antigravity-config.git
+cd opencode-antigravity-config
+Copy-Item .env.example .env.local
+# completa las keys en .env.local
+. .\sync.ps1   # persiste env e instala deps por defecto; Linux/macOS/WSL: ./sync.sh
+# Las dependencias de plugins (package.json) se instalan automáticamente.
 ```
 
-1. Definir las variables de entorno (ver `SECRETS.md`) o copiar `.env.example` a `.env.local` **antes** del primer sync. En Windows (persistente tras reinicios):
-   ```powershell
-   [Environment]::SetEnvironmentVariable("CONTEXT7_API_KEY", "", "User")
-   [Environment]::SetEnvironmentVariable("TESTSPRITE_API_KEY", "", "User")
-   [Environment]::SetEnvironmentVariable("GITHUB_PAT", "", "User")
-   [Environment]::SetEnvironmentVariable("OPENCODE_SERVICE_PASSWORD", "", "User")
-   [Environment]::SetEnvironmentVariable("SUPERMEMORY_TOKEN", "", "User")
-   [Environment]::SetEnvironmentVariable("INVGATE_TOKEN", "", "User")
-   ```
-   (Luego abrir una nueva terminal antes de ejecutar `sync.ps1`.)
-2. Completar logins OAuth / MCP en OpenCode y Antigravity.
+1. Completa `.env.local` (copiado de `.env.example`) con tus keys. `sync.ps1`/`sync.sh` lo leen automáticamente; con `-PersistEnv` las guardan en el perfil de usuario.
+   - Si las vars ya existen en el entorno, `.env.local` no las sobrescribe (solo llena vacías). Abre terminal nueva tras `-PersistEnv`.
+   - En Windows, `-PersistEnv` (por defecto) persiste las vars y borra `.env.local` al terminar. Para conservarlo: `-DeleteEnvFile:$false`.
+   - Configs reales ya existentes (`opencode.json`, `service.json`, `mcp_config.json`) no se regeneran: bórralos si quieres re-aplicar vars.
+2. Completa logins OAuth / MCP en OpenCode y Antigravity.
 3. En OpenCode: `/reload`.
+
+Nota de seguridad: `SECRETS.md` recomienda no dejar valores en `.env.local` (queda en disco aunque gitignored). Funciona, pero mejor env vars o gestor de contraseñas.
 
 ## Qué hace `sync.ps1` / `sync.sh`
 

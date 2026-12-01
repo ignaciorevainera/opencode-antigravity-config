@@ -3,8 +3,9 @@
 [CmdletBinding()]
 param(
     [switch]$DryRun,
-    [switch]$PersistEnv,
-    [switch]$InstallDeps,
+    [switch]$PersistEnv = $true,
+    [switch]$InstallDeps = $true,
+    [switch]$DeleteEnvFile = $true,
     [string]$HomeDir = $env:USERPROFILE
 )
 
@@ -27,6 +28,10 @@ if (Test-Path $envFile) {
                 [Environment]::SetEnvironmentVariable($k, $v, 'User')
             }
         }
+    }
+    if ($DeleteEnvFile -and $PersistEnv -and -not $DryRun -and (Test-Path $envFile)) {
+        Remove-Item $envFile -Force
+        Write-Host "Eliminado $envFile tras cargar las variables (PersistEnv)."
     }
 }
 
@@ -153,6 +158,16 @@ if ($InstallDeps) {
     } else {
         npm --prefix $oc install
         if ($LASTEXITCODE -ne 0) { throw "npm install falló ($LASTEXITCODE)" }
+    }
+    Get-ChildItem "$HomeDir\.gemini\config\plugins" -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+        if (Test-Path (Join-Path $_.FullName 'package.json')) {
+            if ($DryRun) {
+                Write-Host "[dry-run] npm --prefix $($_.FullName) install"
+            } else {
+                npm --prefix $_.FullName install
+                if ($LASTEXITCODE -ne 0) { throw "npm install falló ($LASTEXITCODE): $($_.FullName)" }
+            }
+        }
     }
 }
 

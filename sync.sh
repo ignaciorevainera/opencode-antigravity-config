@@ -2,13 +2,18 @@
 set -euo pipefail
 
 DRY_RUN=false
+INSTALL_DEPS=true
+DELETE_ENV_FILE=false
 HOME_DIR="${HOME}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --dry-run|-n) DRY_RUN=true; shift ;;
+    --no-install-deps) INSTALL_DEPS=false; shift ;;
+    --install-deps) INSTALL_DEPS=true; shift ;;
+    --delete-env-file) DELETE_ENV_FILE=true; shift ;;
     --home) HOME_DIR="$2"; shift 2 ;;
-    *) echo "Uso: $0 [--dry-run] [--home <path>]"; exit 1 ;;
+    *) echo "Uso: $0 [--dry-run] [--no-install-deps] [--home <path>]"; exit 1 ;;
   esac
 done
 
@@ -29,6 +34,10 @@ if [[ -f "$REPO/.env.local" ]]; then
       fi
     fi
   done < "$REPO/.env.local"
+fi
+
+if $DELETE_ENV_FILE && [[ -f "$REPO/.env.local" ]]; then
+  if $DRY_RUN; then echo "[dry-run] rm $REPO/.env.local"; else rm -f "$REPO/.env.local"; fi
 fi
 
 sync_dir() {
@@ -147,5 +156,21 @@ if [[ ! -f "$AG/mcp_config.json" && -f "$MCP_EX" ]]; then
 fi
 
 sync_dir "$REPO/antigravity/plugins" "$AG/plugins"
+
+if $INSTALL_DEPS; then
+  if $DRY_RUN; then
+    echo "[dry-run] npm --prefix $HOME_DIR/.config/opencode install"
+  else
+    npm --prefix "$HOME_DIR/.config/opencode" install
+  fi
+  for d in "$HOME_DIR/.gemini/config/plugins"/*/; do
+    [[ -f "$d/package.json" ]] || continue
+    if $DRY_RUN; then
+      echo "[dry-run] npm --prefix $d install"
+    else
+      npm --prefix "$d" install
+    fi
+  done
+fi
 
 echo "Sync completado."
