@@ -64,16 +64,6 @@
       "url": "https://mcp.supermemory.ai/mcp",
       "enabled": true
     },
-    "github": {
-      "type": "remote",
-      "url": "https://api.githubcopilot.com/mcp/",
-      "enabled": true,
-      "oauth": false,
-      "timeout": 120000,
-      "headers": {
-        "Authorization": "Bearer {env:GITHUB_PAT}"
-      }
-    },
     "servers": {
       "browse": {
         "type": "local",

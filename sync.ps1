@@ -88,7 +88,7 @@ foreach ($root in $skillRoots) {
 $oc = "$HomeDir\.config\opencode"
 New-Item -ItemType Directory -Force -Path $oc | Out-Null
 
-$ocVars = 'CONTEXT7_API_KEY', 'TESTSPRITE_API_KEY', 'GITHUB_PAT', 'OPENCODE_SERVICE_PASSWORD'
+$ocVars = 'CONTEXT7_API_KEY', 'TESTSPRITE_API_KEY', 'OPENCODE_SERVICE_PASSWORD'
 $ocMissing = @($ocVars | Where-Object { -not [Environment]::GetEnvironmentVariable($_) })
 if ($ocMissing.Count -gt 0) {
     Write-Warning "OpenCode: faltan vars ($($ocMissing -join ', ')); los placeholders quedarán vacíos."
@@ -130,7 +130,7 @@ if (Test-Path "$Repo\antigravity\config.json") {
 
 $mcpExample = "$Repo\antigravity\mcp_config.example.json"
 if (-not (Test-Path "$ag\mcp_config.json") -and (Test-Path $mcpExample)) {
-    $agVars = 'TESTSPRITE_API_KEY', 'GITHUB_PAT', 'SUPERMEMORY_TOKEN', 'INVGATE_TOKEN'
+    $agVars = 'TESTSPRITE_API_KEY', 'SUPERMEMORY_TOKEN', 'INVGATE_TOKEN'
     $missing = @($agVars | Where-Object { -not [Environment]::GetEnvironmentVariable($_) })
     if ($missing.Count -gt 0) {
         Write-Warning "Antigravity: faltan vars ($($missing -join ', ')); sus placeholders quedarán sin reemplazar en mcp_config.json."

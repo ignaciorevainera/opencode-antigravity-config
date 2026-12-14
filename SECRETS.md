@@ -9,7 +9,6 @@ localmente y están ignorados por git (ver `.gitignore`).
 |---|---|---|
 | `CONTEXT7_API_KEY` | Context7 MCP (OpenCode y Antigravity) | Dashboard de Context7 |
 | `TESTSPRITE_API_KEY` | TestSprite MCP | Cuenta de TestSprite |
-| `GITHUB_PAT` | GitHub MCP (OpenCode remote y Antigravity) | GitHub → Settings → Developer settings → Personal access tokens |
 | `SUPERMEMORY_TOKEN` | Supermemory MCP (Antigravity) | Cuenta de Supermemory |
 | `NOTION_TOKEN` | Notion MCP (Antigravity) | Notion → Integrations |
 | `INVGATE_TOKEN` | InvGate `service-management` MCP (Antigravity) | InvGate |

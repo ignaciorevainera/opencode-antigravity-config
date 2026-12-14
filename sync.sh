@@ -105,7 +105,7 @@ done
 OC="$HOME_DIR/.config/opencode"
 mkdir -p "$OC"
 
-for v in CONTEXT7_API_KEY TESTSPRITE_API_KEY GITHUB_PAT OPENCODE_SERVICE_PASSWORD; do
+for v in CONTEXT7_API_KEY TESTSPRITE_API_KEY OPENCODE_SERVICE_PASSWORD; do
   if [[ -z "${!v:-}" ]]; then
     echo "WARN: OpenCode: falta $v; el placeholder quedará vacío." >&2
   fi
@@ -139,7 +139,7 @@ mkdir -p "$AG"
 MCP_EX="$REPO/antigravity/mcp_config.example.json"
 if [[ ! -f "$AG/mcp_config.json" && -f "$MCP_EX" ]]; then
   content="$(cat "$MCP_EX")"
-  for v in TESTSPRITE_API_KEY GITHUB_PAT SUPERMEMORY_TOKEN INVGATE_TOKEN; do
+  for v in TESTSPRITE_API_KEY SUPERMEMORY_TOKEN INVGATE_TOKEN; do
     val="${!v:-}"
     if [[ -n "$val" ]]; then
       content="${content//__${v}__/$val}"
