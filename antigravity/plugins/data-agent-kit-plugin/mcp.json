@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "dak-notebook": {
+      "command": "node",
+      "type": "stdio",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/dist/notebook-mcp.js"
+      ]
+    },
+    "dak-data-agent-kit": {
+      "command": "node",
+      "type": "stdio",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/dist/dak-mcp.js"
+      ]
+    },
+    "dak-gcs": {
+      "command": "node",
+      "type": "stdio",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/bin/mcp_proxy_bundle.cjs",
+        "https://storage.googleapis.com/storage/mcp"
+      ]
+    }
+  }
+}

@@ -35,3 +35,9 @@ antigravity/mcp_config.json
 
 # Per-machine sync exclusions
 .syncignore
+
+# Skillshare local artifacts (junctions/backups fuera del repo)
+**/.skillshare-replaced-*/
+**/.skillshare-manifest.json
+**/.synced-manifest
+*.bak

@@ -127,6 +127,37 @@
         "marketplace": "antigravity-plugins-partners",
         "version": "0.1.1"
       }
+    },
+    "data-agent-kit-plugin": {
+      "installProvenance": {
+        "installedAt": "2026-12-13T04:36:10.473235400Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/data-agent-kit-plugin",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.4.0"
+      }
+    },
+    "google-antigravity-sdk": {
+      "installProvenance": {
+        "installedAt": "2026-12-13T04:35:50.298121800Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/google-antigravity-sdk",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.9"
+      }
+    },
+    "google-cloud-developer": {
+      "enabled": true,
+      "installProvenance": {
+        "installedAt": "2026-12-13T04:25:55.624415100Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/google-cloud-developer",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.1.21-agy.d56e161c"
+      }
     }
   },
   "sidecars": {
@@ -140,9 +171,9 @@
     "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER",
     "conversationWidth": "CONVERSATION_WIDTH_WIDE",
     "customThemeSeedsDark": {
-      "background": "#282C34",
-      "foregroundOverride": "#ABB2BF",
-      "primary": "#61AFEF"
+      "background": "#101010",
+      "foregroundOverride": "#FFFFFF",
+      "primary": "#FFC799"
     },
     "enableTerminalSandbox": false,
     "globalPermissionGrants": {
@@ -151,6 +182,7 @@
         "mcp(context7/resolve-library-id)",
         "mcp(git/git_show)",
         "mcp(context7/query-docs)",
+        "command($env:HYPERFRAMES_BROWSER_PATH=\"C:\\Program)",
         "command(git)",
         "command(git add)",
         "command(git commit)",
@@ -174,7 +206,7 @@
         "command(git log -n 1 --oneline)",
         "command(git log -n 5 --oneline)",
         "command(git status -u)",
-        "command(npm run lint \u0026\u0026 npm run build)",
+        "command(npm run lint && npm run build)",
         "command(npm run lint; npm run build)",
         "command(git diff --staged --name-only)",
         "command(git diff .gitignore)",
@@ -214,7 +246,15 @@
         "mcp(supermemory/list_spaces)",
         "mcp(supermemory/list_memories)",
         "command(npm run check)",
-        "read_url(wisecx.com)"
+        "read_url(wisecx.com)",
+        "execute_url(localhost)",
+        "command(Select-String)",
+        "command(Get-ChildItem)",
+        "mcp(git/git_log)",
+        "command(powershell)",
+        "mcp(git/git_status)",
+        "command(git log)",
+        "execute_url(settings)"
       ]
     },
     "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
@@ -222,6 +262,9 @@
     "remoteControlEnabled": true,
     "remoteControlHostname": "b1842zacp0143-stellar-orbit",
     "sandboxEnabledAtV2Migration": false,
-    "voiceName": "Neno"
+    "voiceName": "Neno",
+    "agentSoundVolume": 65,
+    "browserJsExecutionPolicy": "BROWSER_JS_EXECUTION_POLICY_DISABLED",
+    "enableSoundsForSpecialEvents": true
   }
 }

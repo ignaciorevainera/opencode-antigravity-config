@@ -1,0 +1,65 @@
+{
+  "mcpServers": {
+    "tauri": {
+      "command": "npx @hypothesi/tauri-mcp-server"
+    },
+    "chrome-devtools-mcp": {
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "command": "npx"
+    },
+    "gitkraken": {
+      "args": [
+        "-y",
+        "@gitkraken/gk@latest",
+        "mcp"
+      ],
+      "command": "npx"
+    },
+    "notion": {
+      "args": [
+        "-y",
+        "@notionhq/notion-mcp-server"
+      ],
+      "command": "npx",
+      "env": {
+        "NOTION_TOKEN": "${NOTION_TOKEN}"
+      }
+    },
+    "service-management": {
+      "headers": {
+        "Authorization": "Bearer ${INVGATE_TOKEN}"
+      },
+      "httpUrl": "https://qacorreo.sd.cloud.invgate.net/mcp/v1"
+    },
+    "Neon": {
+      "headers": {
+        "Authorization": "Bearer ${NEON_TOKEN}"
+      },
+      "httpUrl": "https://mcp.neon.tech/mcp"
+    },
+    "TestSprite": {
+      "args": [
+        "@testsprite/testsprite-mcp@latest"
+      ],
+      "command": "npx",
+      "env": {
+        "API_KEY": "${TESTSPRITE_API_KEY}"
+      }
+    },
+    "context7": {
+      "headers": {
+        "Authorization": "Bearer ${CONTEXT7_API_KEY}"
+      },
+      "httpUrl": "https://mcp.context7.com/mcp"
+    },
+    "github": {
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PAT}"
+      },
+      "httpUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}

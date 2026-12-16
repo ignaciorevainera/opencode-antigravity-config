@@ -73,12 +73,15 @@ function Sync-Dir {
     Set-Content -Path $manifest -Value ($names | Where-Object { $ignore -notcontains $_ })
 }
 
-# 1. Skills -> 4 roots
+# 1. Skills -> 7 roots
 $skillRoots = @(
     "$HomeDir\.agents\skills",
     "$HomeDir\.config\opencode\skills",
     "$HomeDir\.dsh\skills",
-    "$HomeDir\.gemini\config\skills"
+    "$HomeDir\.gemini\config\skills",
+    "$HomeDir\.gemini\antigravity\skills",
+    "$HomeDir\.gemini\antigravity-cli\skills",
+    "$HomeDir\.claude\skills"
 )
 foreach ($root in $skillRoots) {
     Sync-Dir "$Repo\skills" $root
@@ -88,7 +91,7 @@ foreach ($root in $skillRoots) {
 $oc = "$HomeDir\.config\opencode"
 New-Item -ItemType Directory -Force -Path $oc | Out-Null
 
-$ocVars = 'CONTEXT7_API_KEY', 'TESTSPRITE_API_KEY', 'OPENCODE_SERVICE_PASSWORD'
+$ocVars = 'CONTEXT7_API_KEY', 'TESTSPRITE_API_KEY', 'OPENCODE_SERVICE_PASSWORD', 'NEON_TOKEN', 'UNSLOTH_TOKEN'
 $ocMissing = @($ocVars | Where-Object { -not [Environment]::GetEnvironmentVariable($_) })
 if ($ocMissing.Count -gt 0) {
     Write-Warning "OpenCode: faltan vars ($($ocMissing -join ', ')); los placeholders quedarán vacíos."
@@ -113,6 +116,7 @@ foreach ($f in 'cli.json', 'tui.json', 'dcp.jsonc', 'AGENTS.md', 'package.json',
     if (Test-Path $src) { Copy-Item $src "$oc\$f" -Force }
 }
 Sync-Dir "$Repo\opencode\agents" "$oc\agents"
+Sync-Dir "$Repo\opencode\agents" "$HomeDir\.claude\agents"
 Sync-Dir "$Repo\opencode\commands" "$oc\commands"
 Sync-Dir "$Repo\opencode\plugins" "$oc\plugins"
 
@@ -130,7 +134,7 @@ if (Test-Path "$Repo\antigravity\config.json") {
 
 $mcpExample = "$Repo\antigravity\mcp_config.example.json"
 if (-not (Test-Path "$ag\mcp_config.json") -and (Test-Path $mcpExample)) {
-    $agVars = 'TESTSPRITE_API_KEY', 'SUPERMEMORY_TOKEN', 'INVGATE_TOKEN'
+$agVars = 'CONTEXT7_API_KEY', 'TESTSPRITE_API_KEY', 'SUPERMEMORY_TOKEN', 'NOTION_TOKEN', 'INVGATE_TOKEN', 'NEON_TOKEN', 'UNSLOTH_TOKEN'
     $missing = @($agVars | Where-Object { -not [Environment]::GetEnvironmentVariable($_) })
     if ($missing.Count -gt 0) {
         Write-Warning "Antigravity: faltan vars ($($missing -join ', ')); sus placeholders quedarán sin reemplazar en mcp_config.json."
@@ -147,6 +151,17 @@ if (-not (Test-Path "$ag\mcp_config.json") -and (Test-Path $mcpExample)) {
     } else {
         [System.IO.File]::WriteAllText("$ag\mcp_config.json", $json, (New-Object System.Text.UTF8Encoding($false)))
         Write-Host "Generado $ag\mcp_config.json"
+    }
+}
+
+# Gemini CLI settings: seed only when missing; ${VAR} templates expand at runtime.
+$gsExample = "$Repo\antigravity\gemini-settings.example.json"
+if (-not (Test-Path "$HomeDir\.gemini\settings.json") -and (Test-Path $gsExample)) {
+    if ($DryRun) {
+        Write-Host "[dry-run] generaría $HomeDir\.gemini\settings.json"
+    } else {
+        Copy-Item $gsExample "$HomeDir\.gemini\settings.json" -Force
+        Write-Host "Generado $HomeDir\.gemini\settings.json"
     }
 }
 

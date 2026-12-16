@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "dak-notebook": {
+      "command": "node",
+      "type": "stdio",
+      "args": [
+        "mcp/dist/notebook-mcp.js"
+      ]
+    },
+    "dak-data-agent-kit": {
+      "command": "node",
+      "type": "stdio",
+      "args": [
+        "mcp/dist/dak-mcp.js"
+      ]
+    },
+    "dak-gcs": {
+      "command": "node",
+      "type": "stdio",
+      "args": [
+        "mcp/bin/mcp_proxy_bundle.cjs",
+        "https://storage.googleapis.com/storage/mcp"
+      ]
+    }
+  }
+}

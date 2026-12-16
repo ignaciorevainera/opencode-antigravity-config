@@ -1,38 +1,77 @@
 {
   "mcpServers": {
     "Astro": {
-      "args": ["-y", "mcp-remote", "https://mcp.docs.astro.build/mcp"],
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.docs.astro.build/mcp"
+      ],
       "command": "npx"
     },
     "TestSprite": {
-      "args": ["-y", "@testsprite/testsprite-mcp@latest"],
+      "args": [
+        "-y",
+        "@testsprite/testsprite-mcp@latest"
+      ],
       "command": "npx",
       "env": {
         "API_KEY": "__TESTSPRITE_API_KEY__"
       }
     },
     "chrome-devtools-mcp": {
-      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
       "command": "npx"
     },
+    "context7": {
+      "headers": {
+        "CONTEXT7_API_KEY": "__CONTEXT7_API_KEY__"
+      },
+      "serverUrl": "https://mcp.context7.com/mcp"
+    },
     "playwright": {
-      "args": ["-y", "@playwright/mcp@latest"],
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
       "command": "npx"
     },
     "supermemory": {
       "headers": {
         "Authorization": "Bearer __SUPERMEMORY_TOKEN__"
       },
-      "url": "https://mcp.supermemory.ai/mcp"
+      "serverUrl": "https://mcp.supermemory.ai/mcp"
+    },
+    "notion": {
+      "args": [
+        "-y",
+        "@notionhq/notion-mcp-server"
+      ],
+      "command": "npx",
+      "env": {
+        "NOTION_TOKEN": "__NOTION_TOKEN__"
+      }
     },
     "gitkraken": {
       "command": "npx",
-      "args": ["-y", "@gitkraken/gk@latest", "mcp"]
+      "args": [
+        "-y",
+        "@gitkraken/gk@latest",
+        "mcp"
+      ]
     },
     "service-management": {
-      "url": "https://qacorreo.sd.cloud.invgate.net/mcp/v1",
+      "serverUrl": "https://qacorreo.sd.cloud.invgate.net/mcp/v1",
       "headers": {
         "Authorization": "Bearer __INVGATE_TOKEN__"
+      }
+    },
+    "unsloth-studio": {
+      "serverUrl": "http://127.0.0.1:8888/mcp/",
+      "headers": {
+        "Authorization": "Bearer __UNSLOTH_TOKEN__"
       }
     }
   }

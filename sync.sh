@@ -92,12 +92,15 @@ sync_dir() {
   done
 }
 
-# 1. Skills -> 4 roots
+# 1. Skills -> 7 roots
 for root in \
   "$HOME_DIR/.agents/skills" \
   "$HOME_DIR/.config/opencode/skills" \
   "$HOME_DIR/.dsh/skills" \
-  "$HOME_DIR/.gemini/config/skills"; do
+  "$HOME_DIR/.gemini/config/skills" \
+  "$HOME_DIR/.gemini/antigravity/skills" \
+  "$HOME_DIR/.gemini/antigravity-cli/skills" \
+  "$HOME_DIR/.claude/skills"; do
   sync_dir "$REPO/skills" "$root"
 done
 
@@ -105,7 +108,7 @@ done
 OC="$HOME_DIR/.config/opencode"
 mkdir -p "$OC"
 
-for v in CONTEXT7_API_KEY TESTSPRITE_API_KEY OPENCODE_SERVICE_PASSWORD; do
+for v in CONTEXT7_API_KEY TESTSPRITE_API_KEY OPENCODE_SERVICE_PASSWORD NEON_TOKEN UNSLOTH_TOKEN; do
   if [[ -z "${!v:-}" ]]; then
     echo "WARN: OpenCode: falta $v; el placeholder quedará vacío." >&2
   fi
@@ -126,6 +129,7 @@ for f in cli.json tui.json dcp.jsonc AGENTS.md package.json package-lock.json; d
   [[ -f "$REPO/opencode/$f" ]] && cp "$REPO/opencode/$f" "$OC/$f"
 done
 sync_dir "$REPO/opencode/agents" "$OC/agents"
+sync_dir "$REPO/opencode/agents" "$HOME_DIR/.claude/agents"
 sync_dir "$REPO/opencode/commands" "$OC/commands"
 sync_dir "$REPO/opencode/plugins" "$OC/plugins"
 
@@ -139,7 +143,7 @@ mkdir -p "$AG"
 MCP_EX="$REPO/antigravity/mcp_config.example.json"
 if [[ ! -f "$AG/mcp_config.json" && -f "$MCP_EX" ]]; then
   content="$(cat "$MCP_EX")"
-  for v in TESTSPRITE_API_KEY SUPERMEMORY_TOKEN INVGATE_TOKEN; do
+  for v in CONTEXT7_API_KEY TESTSPRITE_API_KEY SUPERMEMORY_TOKEN NOTION_TOKEN INVGATE_TOKEN NEON_TOKEN UNSLOTH_TOKEN; do
     val="${!v:-}"
     if [[ -n "$val" ]]; then
       content="${content//__${v}__/$val}"
@@ -152,6 +156,16 @@ if [[ ! -f "$AG/mcp_config.json" && -f "$MCP_EX" ]]; then
   else
     printf '%s' "$content" > "$AG/mcp_config.json"
     echo "Generado $AG/mcp_config.json"
+  fi
+fi
+
+# Gemini CLI settings: seed only when missing; ${VAR} templates expand at runtime.
+if [[ ! -f "$HOME_DIR/.gemini/settings.json" && -f "$REPO/antigravity/gemini-settings.example.json" ]]; then
+  if $DRY_RUN; then
+    echo "[dry-run] generaría $HOME_DIR/.gemini/settings.json"
+  else
+    cp "$REPO/antigravity/gemini-settings.example.json" "$HOME_DIR/.gemini/settings.json"
+    echo "Generado $HOME_DIR/.gemini/settings.json"
   fi
 fi
 
